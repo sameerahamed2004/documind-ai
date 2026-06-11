@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Ask All Documents</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="question"
+        class="form-control"
+        placeholder="Ask across all uploaded documents">
+
+    <br>
+
+    <button class="btn btn-primary">
+        Search
+    </button>
+
+</form>
+
+{% if answer %}
+
+<div class="card mt-4">
+
+    <div class="card-body">
+
+        <h3>Answer</h3>
+
+        <p>{{ answer }}</p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
